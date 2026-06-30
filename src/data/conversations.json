@@ -1,0 +1,116 @@
+[
+  {
+    "id": "c1",
+    "participantId": "u2",
+    "lastMessage": "Thanks for connecting! Let's catch up soon.",
+    "lastMessageTime": "2026-06-14T10:15:00Z",
+    "unread": 2,
+    "messages": [
+      {
+        "id": "m1",
+        "senderId": "u2",
+        "text": "Hi Sarah! I saw your post about microservices migration. Great insights!",
+        "timestamp": "2026-06-14T09:00:00Z"
+      },
+      {
+        "id": "m2",
+        "senderId": "u1",
+        "text": "Thank you Michael! Happy to share more details if you're interested.",
+        "timestamp": "2026-06-14T09:30:00Z"
+      },
+      {
+        "id": "m3",
+        "senderId": "u2",
+        "text": "That would be great. We're considering a similar migration at InnovateLabs.",
+        "timestamp": "2026-06-14T10:00:00Z"
+      },
+      {
+        "id": "m4",
+        "senderId": "u2",
+        "text": "Thanks for connecting! Let's catch up soon.",
+        "timestamp": "2026-06-14T10:15:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "participantId": "u3",
+    "lastMessage": "The design system looks amazing!",
+    "lastMessageTime": "2026-06-13T16:45:00Z",
+    "unread": 0,
+    "messages": [
+      {
+        "id": "m5",
+        "senderId": "u3",
+        "text": "Hey! Loved your onboarding case study.",
+        "timestamp": "2026-06-13T15:00:00Z"
+      },
+      {
+        "id": "m6",
+        "senderId": "u1",
+        "text": "Thanks Emily! Your design work at DesignStudio is always inspiring.",
+        "timestamp": "2026-06-13T16:00:00Z"
+      },
+      {
+        "id": "m7",
+        "senderId": "u3",
+        "text": "The design system looks amazing!",
+        "timestamp": "2026-06-13T16:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "participantId": "u4",
+    "lastMessage": "Can you share the ML model architecture?",
+    "lastMessageTime": "2026-06-12T11:30:00Z",
+    "unread": 1,
+    "messages": [
+      {
+        "id": "m8",
+        "senderId": "u4",
+        "text": "Hi! I read your thread on microservices. Very relevant to our ML pipeline work.",
+        "timestamp": "2026-06-12T10:00:00Z"
+      },
+      {
+        "id": "m9",
+        "senderId": "u1",
+        "text": "Glad it was helpful! Are you using a similar architecture?",
+        "timestamp": "2026-06-12T11:00:00Z"
+      },
+      {
+        "id": "m10",
+        "senderId": "u4",
+        "text": "Can you share the ML model architecture?",
+        "timestamp": "2026-06-12T11:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "participantId": "u5",
+    "lastMessage": "Let's collaborate on the marketing campaign.",
+    "lastMessageTime": "2026-06-11T14:20:00Z",
+    "unread": 0,
+    "messages": [
+      {
+        "id": "m11",
+        "senderId": "u5",
+        "text": "Congratulations on the microservices launch!",
+        "timestamp": "2026-06-11T13:00:00Z"
+      },
+      {
+        "id": "m12",
+        "senderId": "u1",
+        "text": "Thank you Lisa! Your marketing award was well deserved too.",
+        "timestamp": "2026-06-11T14:00:00Z"
+      },
+      {
+        "id": "m13",
+        "senderId": "u5",
+        "text": "Let's collaborate on the marketing campaign.",
+        "timestamp": "2026-06-11T14:20:00Z"
+      }
+    ]
+  }
+]

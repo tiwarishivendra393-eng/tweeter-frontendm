@@ -1,0 +1,27 @@
+[
+  {
+    "id": "t1",
+    "topic": "Artificial Intelligence",
+    "posts": 12453
+  },
+  {
+    "id": "t2",
+    "topic": "Remote Work",
+    "posts": 8921
+  },
+  {
+    "id": "t3",
+    "topic": "React 19",
+    "posts": 5678
+  },
+  {
+    "id": "t4",
+    "topic": "Career Growth",
+    "posts": 15234
+  },
+  {
+    "id": "t5",
+    "topic": "Startup Funding",
+    "posts": 3456
+  }
+]

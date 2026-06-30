@@ -1,0 +1,30 @@
+[
+  {
+    "id": "n1",
+    "title": "Tech Giants Announce New AI Partnership",
+    "source": "TechCrunch",
+    "time": "2h ago",
+    "readers": 45200
+  },
+  {
+    "id": "n2",
+    "title": "Remote Work Trends: What 2026 Looks Like",
+    "source": "Forbes",
+    "time": "4h ago",
+    "readers": 32100
+  },
+  {
+    "id": "n3",
+    "title": "The Rise of Green Technology in Enterprise",
+    "source": "Wired",
+    "time": "6h ago",
+    "readers": 18900
+  },
+  {
+    "id": "n4",
+    "title": "How Startups Are Reshaping Healthcare",
+    "source": "Bloomberg",
+    "time": "8h ago",
+    "readers": 27500
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "u1",
+    "name": "Sarah Johnson",
+    "headline": "Senior Software Engineer at TechCorp | React & Node.js",
+    "avatar": "https://i.pravatar.cc/150?img=1",
+    "coverPhoto": "https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&h=300&fit=crop",
+    "location": "San Francisco, CA",
+    "connections": 542,
+    "profileViews": 128,
+    "about": "Passionate full-stack developer with 8+ years of experience building scalable web applications. I love mentoring junior developers and contributing to open-source projects. Currently focused on React, TypeScript, and cloud architecture.",
+    "experience": [
+      {
+        "title": "Senior Software Engineer",
+        "company": "TechCorp",
+        "duration": "Jan 2021 - Present",
+        "description": "Lead development of customer-facing dashboard using React and Node.js. Reduced page load time by 40% through performance optimizations."
+      },
+      {
+        "title": "Software Engineer",
+        "company": "StartupXYZ",
+        "duration": "Jun 2017 - Dec 2020",
+        "description": "Built and maintained microservices architecture. Collaborated with cross-functional teams to deliver features on tight deadlines."
+      }
+    ],
+    "education": [
+      {
+        "school": "Stanford University",
+        "degree": "B.S. Computer Science",
+        "years": "2013 - 2017"
+      }
+    ],
+    "skills": ["React", "Node.js", "TypeScript", "AWS", "GraphQL", "PostgreSQL"]
+  },
+  {
+    "id": "u2",
+    "name": "Michael Chen",
+    "headline": "Product Manager at InnovateLabs",
+    "avatar": "https://i.pravatar.cc/150?img=3",
+    "coverPhoto": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&h=300&fit=crop",
+    "location": "New York, NY",
+    "connections": 891,
+    "profileViews": 256,
+    "about": "Product leader with a passion for building user-centric products. 10 years of experience in B2B SaaS. MBA from Wharton.",
+    "experience": [
+      {
+        "title": "Senior Product Manager",
+        "company": "InnovateLabs",
+        "duration": "Mar 2019 - Present",
+        "description": "Own product roadmap for enterprise collaboration platform serving 50K+ users."
+      }
+    ],
+    "education": [
+      {
+        "school": "University of Pennsylvania",
+        "degree": "MBA",
+        "years": "2015 - 2017"
+      }
+    ],
+    "skills": ["Product Strategy", "Agile", "User Research", "Data Analysis"]
+  },
+  {
+    "id": "u3",
+    "name": "Emily Rodriguez",
+    "headline": "UX Designer at DesignStudio | Creating delightful experiences",
+    "avatar": "https://i.pravatar.cc/150?img=5",
+    "coverPhoto": "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=1200&h=300&fit=crop",
+    "location": "Austin, TX",
+    "connections": 423,
+    "profileViews": 89,
+    "about": "Creative UX designer specializing in design systems and accessibility. I believe great design should be invisible.",
+    "experience": [
+      {
+        "title": "Senior UX Designer",
+        "company": "DesignStudio",
+        "duration": "Aug 2020 - Present",
+        "description": "Led redesign of flagship product, improving user satisfaction scores by 35%."
+      }
+    ],
+    "education": [
+      {
+        "school": "Rhode Island School of Design",
+        "degree": "BFA Graphic Design",
+        "years": "2012 - 2016"
+      }
+    ],
+    "skills": ["Figma", "UI/UX Design", "Design Systems", "Prototyping"]
+  },
+  {
+    "id": "u4",
+    "name": "David Kim",
+    "headline": "Data Scientist at DataDriven Inc.",
+    "avatar": "https://i.pravatar.cc/150?img=8",
+    "coverPhoto": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&h=300&fit=crop",
+    "location": "Seattle, WA",
+    "connections": 312,
+    "profileViews": 67,
+    "about": "ML engineer and data scientist passionate about turning data into actionable insights.",
+    "experience": [
+      {
+        "title": "Data Scientist",
+        "company": "DataDriven Inc.",
+        "duration": "Feb 2022 - Present",
+        "description": "Built recommendation engine increasing user engagement by 25%."
+      }
+    ],
+    "education": [
+      {
+        "school": "MIT",
+        "degree": "M.S. Computer Science",
+        "years": "2018 - 2020"
+      }
+    ],
+    "skills": ["Python", "Machine Learning", "TensorFlow", "SQL"]
+  },
+  {
+    "id": "u5",
+    "name": "Lisa Thompson",
+    "headline": "Marketing Director at BrandCo",
+    "avatar": "https://i.pravatar.cc/150?img=9",
+    "coverPhoto": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=300&fit=crop",
+    "location": "Chicago, IL",
+    "connections": 678,
+    "profileViews": 145,
+    "about": "Strategic marketing leader with expertise in digital campaigns and brand building.",
+    "experience": [
+      {
+        "title": "Marketing Director",
+        "company": "BrandCo",
+        "duration": "Jan 2018 - Present",
+        "description": "Grew brand awareness by 200% through integrated digital marketing campaigns."
+      }
+    ],
+    "education": [
+      {
+        "school": "Northwestern University",
+        "degree": "B.A. Marketing",
+        "years": "2010 - 2014"
+      }
+    ],
+    "skills": ["Digital Marketing", "SEO", "Content Strategy", "Analytics"]
+  },
+  {
+    "id": "u6",
+    "name": "James Wilson",
+    "headline": "DevOps Engineer at CloudScale",
+    "avatar": "https://i.pravatar.cc/150?img=11",
+    "coverPhoto": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=300&fit=crop",
+    "location": "Denver, CO",
+    "connections": 234,
+    "profileViews": 52,
+    "about": "Infrastructure enthusiast focused on CI/CD pipelines and Kubernetes orchestration.",
+    "experience": [
+      {
+        "title": "DevOps Engineer",
+        "company": "CloudScale",
+        "duration": "Jun 2021 - Present",
+        "description": "Managed Kubernetes clusters serving 1M+ requests daily."
+      }
+    ],
+    "education": [
+      {
+        "school": "Georgia Tech",
+        "degree": "B.S. Information Technology",
+        "years": "2014 - 2018"
+      }
+    ],
+    "skills": ["Kubernetes", "Docker", "AWS", "Terraform", "CI/CD"]
+  }
+]

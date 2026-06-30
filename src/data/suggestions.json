@@ -1,0 +1,22 @@
+[
+  {
+    "userId": "u2",
+    "mutualConnections": 12
+  },
+  {
+    "userId": "u3",
+    "mutualConnections": 8
+  },
+  {
+    "userId": "u4",
+    "mutualConnections": 5
+  },
+  {
+    "userId": "u5",
+    "mutualConnections": 15
+  },
+  {
+    "userId": "u6",
+    "mutualConnections": 3
+  }
+]

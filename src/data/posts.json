@@ -1,0 +1,62 @@
+[
+  {
+    "id": "p1",
+    "authorId": "u2",
+    "content": "Excited to announce that our team just launched a new feature that will help thousands of users collaborate more effectively! 🚀 Big thanks to everyone who contributed.",
+    "image": null,
+    "timestamp": "2026-06-14T09:30:00Z",
+    "likes": 142,
+    "comments": 28,
+    "shares": 15
+  },
+  {
+    "id": "p2",
+    "authorId": "u3",
+    "content": "Just published a case study on how we redesigned our onboarding flow and increased completion rates by 45%. Link in comments! Would love your feedback.",
+    "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop",
+    "timestamp": "2026-06-13T14:20:00Z",
+    "likes": 89,
+    "comments": 12,
+    "shares": 7
+  },
+  {
+    "id": "p3",
+    "authorId": "u4",
+    "content": "Interesting read: The future of AI in enterprise software. Machine learning is no longer a nice-to-have — it's becoming essential for competitive advantage.",
+    "image": null,
+    "timestamp": "2026-06-13T11:00:00Z",
+    "likes": 67,
+    "comments": 19,
+    "shares": 23
+  },
+  {
+    "id": "p4",
+    "authorId": "u5",
+    "content": "Thrilled to share that BrandCo won the Digital Marketing Excellence Award 2026! Proud of our incredible team. 🏆",
+    "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "timestamp": "2026-06-12T16:45:00Z",
+    "likes": 234,
+    "comments": 45,
+    "shares": 31
+  },
+  {
+    "id": "p5",
+    "authorId": "u6",
+    "content": "Pro tip for DevOps folks: Always test your disaster recovery plan before you need it. We just completed our quarterly DR drill and found 3 areas for improvement.",
+    "image": null,
+    "timestamp": "2026-06-12T08:15:00Z",
+    "likes": 56,
+    "comments": 8,
+    "shares": 4
+  },
+  {
+    "id": "p6",
+    "authorId": "u1",
+    "content": "After 3 months of refactoring, we finally migrated our monolith to microservices. Here's what we learned along the way — a thread 🧵",
+    "image": null,
+    "timestamp": "2026-06-11T19:30:00Z",
+    "likes": 178,
+    "comments": 34,
+    "shares": 42
+  }
+]

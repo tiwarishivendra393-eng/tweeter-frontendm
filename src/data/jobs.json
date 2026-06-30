@@ -1,0 +1,68 @@
+[
+  {
+    "id": "j1",
+    "title": "Senior Frontend Developer",
+    "company": "TechCorp",
+    "companyLogo": "https://ui-avatars.com/api/?name=TC&background=0A66C2&color=fff&size=64",
+    "location": "San Francisco, CA (Hybrid)",
+    "type": "Full-time",
+    "postedDate": "2026-06-10",
+    "description": "Join our engineering team to build next-generation web applications using React, TypeScript, and modern tooling.",
+    "salary": "$150K - $190K"
+  },
+  {
+    "id": "j2",
+    "title": "Product Manager",
+    "company": "InnovateLabs",
+    "companyLogo": "https://ui-avatars.com/api/?name=IL&background=057642&color=fff&size=64",
+    "location": "New York, NY (Remote)",
+    "type": "Full-time",
+    "postedDate": "2026-06-09",
+    "description": "Lead product strategy for our enterprise SaaS platform. 5+ years PM experience required.",
+    "salary": "$130K - $170K"
+  },
+  {
+    "id": "j3",
+    "title": "UX Designer",
+    "company": "DesignStudio",
+    "companyLogo": "https://ui-avatars.com/api/?name=DS&background=915907&color=fff&size=64",
+    "location": "Austin, TX (On-site)",
+    "type": "Full-time",
+    "postedDate": "2026-06-08",
+    "description": "Create beautiful, accessible user experiences for our growing portfolio of digital products.",
+    "salary": "$100K - $140K"
+  },
+  {
+    "id": "j4",
+    "title": "Data Scientist",
+    "company": "DataDriven Inc.",
+    "companyLogo": "https://ui-avatars.com/api/?name=DD&background=CC1016&color=fff&size=64",
+    "location": "Seattle, WA (Hybrid)",
+    "type": "Full-time",
+    "postedDate": "2026-06-07",
+    "description": "Build ML models to power our recommendation and analytics engines.",
+    "salary": "$140K - $180K"
+  },
+  {
+    "id": "j5",
+    "title": "DevOps Engineer",
+    "company": "CloudScale",
+    "companyLogo": "https://ui-avatars.com/api/?name=CS&background=5F5F5F&color=fff&size=64",
+    "location": "Denver, CO (Remote)",
+    "type": "Full-time",
+    "postedDate": "2026-06-06",
+    "description": "Manage cloud infrastructure and CI/CD pipelines for high-traffic applications.",
+    "salary": "$120K - $160K"
+  },
+  {
+    "id": "j6",
+    "title": "Marketing Specialist",
+    "company": "BrandCo",
+    "companyLogo": "https://ui-avatars.com/api/?name=BC&background=E06847&color=fff&size=64",
+    "location": "Chicago, IL (Hybrid)",
+    "type": "Full-time",
+    "postedDate": "2026-06-05",
+    "description": "Drive digital marketing campaigns and grow our brand presence across channels.",
+    "salary": "$80K - $110K"
+  }
+]
