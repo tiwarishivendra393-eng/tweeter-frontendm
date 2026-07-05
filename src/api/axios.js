@@ -1,7 +1,12 @@
 import axios from "axios";
 
+// In production set VITE_API_URL to the deployed backend origin
+// (e.g. https://tweeter-backend.onrender.com). Locally it can be left
+// unset so requests fall back to "/api" and use the Vite dev proxy.
+const API_ORIGIN = import.meta.env.VITE_API_URL || "";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL + "/api",
+  baseURL: API_ORIGIN + "/api",
   headers: { "Content-Type": "application/json" },
 });
 

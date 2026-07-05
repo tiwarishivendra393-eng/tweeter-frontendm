@@ -15,7 +15,10 @@ export function useSocket() {
 
   useEffect(() => {
     if (!socket) {
-      socket = io("/", { transports: ["websocket", "polling"] });
+      // Connect to the deployed backend in production (VITE_API_URL),
+      // or fall back to "/" locally where the Vite proxy handles it.
+      const socketUrl = import.meta.env.VITE_API_URL || "/";
+      socket = io(socketUrl, { transports: ["websocket", "polling"] });
     }
     socketRef.current = socket;
   }, []);
