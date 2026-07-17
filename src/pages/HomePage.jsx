@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { X } from "lucide-react";
 import LeftSidebar from "../components/layout/LeftSidebar";
 import RightSidebar from "../components/layout/RightSidebar";
 import CreatePost from "../components/feed/CreatePost";
@@ -9,6 +11,8 @@ import * as savedApi from "../api/saved.api";
 
 export default function HomePage() {
   const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const topic = searchParams.get("topic")?.trim() || "";
   const [posts, setPosts] = useState([]);
   const [savedPosts, setSavedPosts] = useState(new Set());
   const [loading, setLoading] = useState(true);
@@ -16,9 +20,11 @@ export default function HomePage() {
 
   useEffect(() => {
     const fetchFeed = async () => {
+      setLoading(true);
+      setError("");
       try {
         const [feedRes, savedRes] = await Promise.all([
-          postsApi.getFeed(),
+          postsApi.getFeed(1, 10, topic),
           savedApi.getSavedItems(),
         ]);
         setPosts(feedRes.data.posts);
@@ -30,7 +36,15 @@ export default function HomePage() {
       }
     };
     fetchFeed();
-  }, []);
+  }, [topic]);
+
+  const clearTopic = () => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("topic");
+      return next;
+    });
+  };
 
   const handleToggleSavePost = async (postId) => {
     try {
@@ -48,7 +62,10 @@ export default function HomePage() {
 
   const handleNewPost = async (payload) => {
     const res = await postsApi.createPost(payload);
-    setPosts((prev) => [res.data.post, ...prev]);
+    const newPost = res.data.post;
+    if (!topic || newPost.content?.toLowerCase().includes(topic.toLowerCase())) {
+      setPosts((prev) => [newPost, ...prev]);
+    }
   };
 
   const handlePostUpdate = (updatedPost) => {
@@ -78,10 +95,29 @@ export default function HomePage() {
         <LeftSidebar />
 
         <div className="space-y-3 min-w-0">
+          {topic && (
+            <div className="flex items-center justify-between gap-3 bg-cream-card border border-linkedin-border rounded-xl px-4 py-3">
+              <div>
+                <p className="text-xs text-linkedin-muted">Showing posts about</p>
+                <p className="text-sm font-semibold text-linkedin-text">{topic}</p>
+              </div>
+              <button
+                type="button"
+                onClick={clearTopic}
+                className="p-1.5 rounded-full hover:bg-cream-highlight text-linkedin-muted hover:text-linkedin-text transition-colors"
+                aria-label="Clear topic filter"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
           <CreatePost user={user} onPost={handleNewPost} />
           {posts.length === 0 ? (
             <p className="text-sm text-linkedin-muted text-center py-8">
-              No posts yet. Be the first to post!
+              {topic
+                ? `No posts found for "${topic}". Try another topic or clear the filter.`
+                : "No posts yet. Be the first to post!"}
             </p>
           ) : (
             posts.map((post) => (
@@ -99,7 +135,7 @@ export default function HomePage() {
           )}
         </div>
 
-        <RightSidebar />
+        <RightSidebar activeTopic={topic} />
       </div>
     </div>
   );

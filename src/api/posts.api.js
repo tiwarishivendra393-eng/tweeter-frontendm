@@ -1,8 +1,10 @@
 import api from "./axios";
 import axios from "axios";
 
-export const getFeed = (page = 1, limit = 10) =>
-  api.get("/posts/feed", { params: { page, limit } });
+export const getFeed = (page = 1, limit = 10, topic = "") =>
+  api.get("/posts/feed", {
+    params: { page, limit, ...(topic ? { topic } : {}) },
+  });
 
 export const createPost = (data) => api.post("/posts", data);
 

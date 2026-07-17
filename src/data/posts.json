@@ -58,5 +58,55 @@
     "likes": 178,
     "comments": 34,
     "shares": 42
+  },
+  {
+    "id": "p7",
+    "authorId": "u2",
+    "content": "Artificial Intelligence is transforming how we build products. Our team shipped three AI-powered features this quarter alone.",
+    "image": null,
+    "timestamp": "2026-06-10T10:00:00Z",
+    "likes": 95,
+    "comments": 14,
+    "shares": 9
+  },
+  {
+    "id": "p8",
+    "authorId": "u3",
+    "content": "Remote Work isn't going away — it's evolving. Sharing our 2026 playbook for async collaboration and team culture.",
+    "image": null,
+    "timestamp": "2026-06-09T15:30:00Z",
+    "likes": 120,
+    "comments": 22,
+    "shares": 18
+  },
+  {
+    "id": "p9",
+    "authorId": "u1",
+    "content": "Just upgraded our app to React 19. The new compiler and server components are a game changer for performance.",
+    "image": null,
+    "timestamp": "2026-06-08T12:00:00Z",
+    "likes": 88,
+    "comments": 16,
+    "shares": 11
+  },
+  {
+    "id": "p10",
+    "authorId": "u4",
+    "content": "Career Growth doesn't happen by accident. Here are five habits that helped me go from junior dev to engineering lead.",
+    "image": null,
+    "timestamp": "2026-06-07T09:45:00Z",
+    "likes": 210,
+    "comments": 38,
+    "shares": 27
+  },
+  {
+    "id": "p11",
+    "authorId": "u5",
+    "content": "Startup Funding landscape in 2026: what investors are looking for and how founders can stand out in a crowded market.",
+    "image": null,
+    "timestamp": "2026-06-06T17:20:00Z",
+    "likes": 76,
+    "comments": 11,
+    "shares": 13
   }
 ]

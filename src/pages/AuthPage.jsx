@@ -204,6 +204,16 @@ export default function AuthPage() {
               {fieldErrors.password && (
                 <p className="text-xs text-red-400 mt-1">{fieldErrors.password}</p>
               )}
+              {!isRegister && (
+                <div className="mt-1.5 text-right">
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs text-linkedin-blue hover:underline font-medium"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+              )}
             </div>
 
             {isRegister && (

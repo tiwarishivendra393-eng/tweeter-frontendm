@@ -6,7 +6,7 @@ import AdminModal from "../../components/admin/AdminModal";
 import ConfirmDelete from "../../components/admin/ConfirmDelete";
 import Pagination from "../../components/admin/Pagination";
 
-const emptyForm = { title: "", source: "", time: "", readers: 0 };
+const emptyForm = { title: "", source: "", time: "", readers: 0, url: "" };
 
 export default function AdminNewsPage() {
   const [news, setNews] = useState([]);
@@ -51,6 +51,7 @@ export default function AdminNewsPage() {
       source: item.source || "",
       time: item.time || "",
       readers: item.readers || 0,
+      url: item.url || "",
     });
     setModalOpen(true);
   };
@@ -132,6 +133,7 @@ export default function AdminNewsPage() {
           <input required placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-linkedin-border" />
           <input placeholder="Source" value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-linkedin-border" />
           <input placeholder="Time (e.g. 2h ago)" value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-linkedin-border" />
+          <input placeholder="Article URL" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} className="w-full px-3 py-2 text-sm rounded-lg border border-linkedin-border" />
           <input type="number" placeholder="Readers" value={form.readers} onChange={(e) => setForm({ ...form, readers: Number(e.target.value) })} className="w-full px-3 py-2 text-sm rounded-lg border border-linkedin-border" />
           <button type="submit" disabled={saving} className="w-full py-2 bg-linkedin-blue text-white rounded-lg text-sm font-medium disabled:opacity-50">
             {saving ? "Saving..." : editing ? "Update" : "Create"}

@@ -56,8 +56,16 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const applyAuthSession = useCallback((token, nextUser) => {
+    localStorage.setItem("token", token);
+    setUser(nextUser);
+    return nextUser;
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, loadUser }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, loadUser, applyAuthSession }}
+    >
       {children}
     </AuthContext.Provider>
   );
