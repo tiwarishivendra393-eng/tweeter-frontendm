@@ -39,9 +39,13 @@ export function AuthProvider({ children }) {
     return res.data.user;
   };
 
-  const register = async (name, email, password) => {
+  const register = async (name, email, password, username) => {
     const res = await authApi.register({
       name: name.trim(),
+      username: String(username || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^@+/, ""),
       email: email.trim().toLowerCase(),
       password,
     });

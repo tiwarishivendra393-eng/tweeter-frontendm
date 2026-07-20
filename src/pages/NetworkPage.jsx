@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import UserSuggestionCard from "../components/network/UserSuggestionCard";
 import * as networkApi from "../api/network.api";
 import { dispatchRefreshBadges } from "../utils/badgeEvents";
+import { getAvatarUrl } from "../utils/avatar";
 
 export default function NetworkPage() {
   const [suggestions, setSuggestions] = useState([]);
@@ -63,8 +64,8 @@ export default function NetworkPage() {
   }
 
   return (
-    <div className="max-w-[1128px] mx-auto px-4 py-6">
-      <div className="bg-cream-card rounded-xl border border-linkedin-border p-6 mb-4 shadow-lg shadow-black/20">
+    <div className="max-w-[1128px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
+      <div className="bg-cream-card rounded-xl border border-linkedin-border p-4 sm:p-6 mb-4 shadow-lg shadow-black/20">
         <h1 className="text-xl font-semibold">Manage my network</h1>
         <p className="text-sm text-linkedin-muted mt-1">
           Grow your professional network by connecting with people you may know.
@@ -88,13 +89,16 @@ export default function NetworkPage() {
               >
                 <Link to={`/profile/${user.id}`} className="flex flex-col items-center text-center">
                   <img
-                    src={user.avatar}
-                    alt={user.name}
-                    className="w-20 h-20 rounded-full object-cover ring-2 ring-cream-deep"
+                    src={getAvatarUrl(user.name, user.avatar)}
+                    alt=""
+                    className="w-20 h-20 rounded-full object-cover ring-2 ring-cream-deep bg-cream-highlight"
                   />
                   <h3 className="font-semibold text-sm mt-3 hover:text-linkedin-blue hover:underline">
-                    {user.name}
+                    {user.username ? `@${user.username}` : user.name}
                   </h3>
+                  {user.username && user.name && (
+                    <p className="text-xs text-linkedin-muted mt-0.5">{user.name}</p>
+                  )}
                   <p className="text-xs text-linkedin-muted line-clamp-2 mt-1">
                     {user.headline}
                   </p>

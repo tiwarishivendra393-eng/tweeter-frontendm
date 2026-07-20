@@ -3,6 +3,7 @@ import { Image, Calendar, Newspaper, X } from "lucide-react";
 import * as postsApi from "../../api/posts.api";
 import EventModal from "./EventModal";
 import ArticleModal from "./ArticleModal";
+import { getAvatarUrl } from "../../utils/avatar";
 
 export default function CreatePost({ user, onPost }) {
   const [content, setContent] = useState("");
@@ -75,9 +76,9 @@ export default function CreatePost({ user, onPost }) {
       <div className="bg-cream-card rounded-xl border border-linkedin-border p-4 shadow-lg shadow-black/20">
         <div className="flex gap-3">
           <img
-            src={user.avatar}
-            alt={user.name}
-            className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-cream-deep"
+            src={getAvatarUrl(user.name, user.avatar)}
+            alt=""
+            className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-cream-deep bg-cream-highlight"
           />
           <button
             type="button"

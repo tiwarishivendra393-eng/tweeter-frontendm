@@ -107,7 +107,23 @@ export default function AdminPostsPage() {
         <span className="line-clamp-2 max-w-xs">{row.content}</span>
       ),
     },
-  { key: "postType", label: "Type" },
+    {
+      key: "image",
+      label: "Image",
+      render: (row) =>
+        row.image ? (
+          <a href={row.image} target="_blank" rel="noopener noreferrer" className="inline-block">
+            <img
+              src={row.image}
+              alt=""
+              className="w-12 h-12 rounded-lg object-cover border border-linkedin-border bg-cream-highlight"
+            />
+          </a>
+        ) : (
+          <span className="text-linkedin-muted text-xs">—</span>
+        ),
+    },
+    { key: "postType", label: "Type" },
     { key: "likes", label: "Likes" },
     {
       key: "actions",

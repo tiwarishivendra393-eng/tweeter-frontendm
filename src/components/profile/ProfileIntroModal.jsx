@@ -6,6 +6,7 @@ import ProfileModal from "./ProfileModal";
 export default function ProfileIntroModal({ open, onClose, user, onSave }) {
   const [form, setForm] = useState({
     name: "",
+    username: "",
     headline: "",
     location: "",
     avatar: "",
@@ -26,6 +27,7 @@ export default function ProfileIntroModal({ open, onClose, user, onSave }) {
     if (open && user) {
       setForm({
         name: user.name || "",
+        username: user.username || "",
         headline: user.headline || "",
         location: user.location || "",
         avatar: user.avatar || "",
@@ -97,6 +99,23 @@ export default function ProfileIntroModal({ open, onClose, user, onSave }) {
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           className="input-field w-full"
         />
+        <div>
+          <input
+            required
+            placeholder="Username"
+            value={form.username}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                username: e.target.value.toLowerCase().replace(/\s/g, "_"),
+              })
+            }
+            className="input-field w-full"
+          />
+          <p className="text-[11px] text-linkedin-muted mt-1">
+            Unique username · letters, numbers, underscore
+          </p>
+        </div>
         <input
           placeholder="Headline"
           value={form.headline}

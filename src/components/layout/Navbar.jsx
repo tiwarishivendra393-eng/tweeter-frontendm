@@ -10,9 +10,11 @@ import {
   LogOut,
   User,
   Shield,
+  X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../hooks/useSocket";
+import { getAvatarUrl } from "../../utils/avatar";
 import * as feedApi from "../../api/feed.api";
 import * as usersApi from "../../api/users.api";
 import * as messagesApi from "../../api/messages.api";
@@ -43,9 +45,11 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const notificationsRef = useRef(null);
   const searchRef = useRef(null);
+  const mobileSearchRef = useRef(null);
   const profileRef = useRef(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
 
@@ -140,6 +144,9 @@ export default function Navbar() {
       if (searchRef.current && !searchRef.current.contains(e.target)) {
         setShowSearch(false);
       }
+      if (mobileSearchRef.current && !mobileSearchRef.current.contains(e.target)) {
+        // keep panel open while typing; only close via X
+      }
       if (profileRef.current && !profileRef.current.contains(e.target)) {
         setShowProfileMenu(false);
       }
@@ -183,6 +190,7 @@ export default function Navbar() {
   const handleSelectUser = (userId) => {
     setSearchQuery("");
     setShowSearch(false);
+    setMobileSearchOpen(false);
     navigate(`/profile/${userId}`);
   };
 
@@ -198,13 +206,18 @@ export default function Navbar() {
   };
 
   const navLinkClass = (active) =>
-    `relative flex flex-col items-center px-2 md:px-3 py-2 min-w-[52px] transition-all duration-200 ${
+    `relative flex flex-col items-center justify-center px-2 md:px-3 py-2 min-w-[44px] min-h-[44px] md:min-w-[52px] transition-all duration-200 ${
       active
         ? "text-linkedin-blue after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-6 after:h-0.5 after:bg-linkedin-blue after:rounded-full"
         : "text-linkedin-muted hover:text-linkedin-text"
     }`;
 
-  const renderNavLink = (path, label, Icon, badgeCount = 0) => {
+  const bottomNavClass = (active) =>
+    `relative flex flex-col items-center justify-center flex-1 min-h-[48px] py-1 transition-colors ${
+      active ? "text-linkedin-blue" : "text-linkedin-muted"
+    }`;
+
+  const renderDesktopNavLink = (path, label, Icon, badgeCount = 0) => {
     const active = isActive(path);
     return (
       <Link key={path} to={path} className={navLinkClass(active)}>
@@ -220,177 +233,253 @@ export default function Navbar() {
     );
   };
 
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-linkedin-border">
-      <div className="max-w-[1128px] mx-auto px-4 h-[60px] flex items-center gap-2 md:gap-4">
-        <Link to="/" className="shrink-0 flex items-center gap-2 group">
-          <div className="w-9 h-9 bg-linkedin-blue rounded-xl flex items-center justify-center shadow-lg shadow-linkedin-blue/20 group-hover:bg-linkedin-blue-dark transition-colors">
-            <span className="text-white font-bold text-lg leading-none">in</span>
-          </div>
-        </Link>
+  const renderBottomNavLink = (path, label, Icon, badgeCount = 0) => {
+    const active = isActive(path);
+    return (
+      <Link key={path} to={path} className={bottomNavClass(active)} aria-label={label}>
+        <Icon className="w-5 h-5" strokeWidth={active ? 2.25 : 2} />
+        <NavBadge count={badgeCount} />
+        <span className="text-[10px] mt-0.5 font-medium">{label}</span>
+      </Link>
+    );
+  };
 
-        <div className="flex flex-1 max-w-[320px] relative" ref={searchRef}>
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 shrink-0 text-linkedin-muted pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Search people"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onFocus={() => searchResults.length > 0 && setShowSearch(true)}
-            className="input-field input-field--with-icon"
-          />
-          {showSearch && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 max-h-80 overflow-y-auto z-50">
-              {searching ? (
-                <p className="px-4 py-3 text-sm text-linkedin-muted">Searching...</p>
-              ) : searchResults.length === 0 ? (
-                <p className="px-4 py-3 text-sm text-linkedin-muted">No people found</p>
-              ) : (
-                searchResults.map((result) => (
-                  <button
-                    key={result.id}
-                    type="button"
-                    onClick={() => handleSelectUser(result.id)}
-                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-cream-highlight text-left transition-colors"
-                  >
-                    <img
-                      src={result.avatar}
-                      alt={result.name}
-                      className="w-10 h-10 rounded-full object-cover ring-2 ring-cream-deep"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold truncate">{result.name}</p>
-                      <p className="text-xs text-linkedin-muted truncate">{result.headline}</p>
-                    </div>
-                  </button>
-                ))
+  const searchResultsPanel = showSearch && (
+    <div className="absolute top-full left-0 right-0 mt-2 bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 max-h-80 overflow-y-auto z-50">
+      {searching ? (
+        <p className="px-4 py-3 text-sm text-linkedin-muted">Searching...</p>
+      ) : searchResults.length === 0 ? (
+        <p className="px-4 py-3 text-sm text-linkedin-muted">No people found</p>
+      ) : (
+        searchResults.map((result) => (
+          <button
+            key={result.id}
+            type="button"
+            onClick={() => handleSelectUser(result.id)}
+            className="w-full flex items-center gap-3 px-4 py-3 hover:bg-cream-highlight text-left transition-colors min-h-[44px]"
+          >
+            <img
+              src={getAvatarUrl(result.name, result.avatar)}
+              alt=""
+              className="w-10 h-10 rounded-full object-cover ring-2 ring-cream-deep"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold truncate">
+                {result.username ? `@${result.username}` : result.name}
+              </p>
+              <p className="text-xs text-linkedin-muted truncate">
+                {result.username ? result.name : result.headline}
+              </p>
+            </div>
+          </button>
+        ))
+      )}
+    </div>
+  );
+
+  return (
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-linkedin-border">
+        <div className="max-w-[1128px] mx-auto px-3 sm:px-4 h-[60px] flex items-center gap-2 md:gap-4">
+          <Link to="/" className="shrink-0 flex items-center gap-2 group">
+            <div className="w-9 h-9 bg-linkedin-blue rounded-xl flex items-center justify-center shadow-lg shadow-linkedin-blue/20 group-hover:bg-linkedin-blue-dark transition-colors">
+              <span className="text-white font-bold text-lg leading-none">in</span>
+            </div>
+          </Link>
+
+          {/* Desktop search */}
+          <div className="hidden md:flex flex-1 max-w-[320px] relative" ref={searchRef}>
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 shrink-0 text-linkedin-muted pointer-events-none" />
+            <input
+              type="text"
+              placeholder="Search people"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => searchResults.length > 0 && setShowSearch(true)}
+              className="input-field input-field--with-icon"
+            />
+            {searchResultsPanel}
+          </div>
+
+          {/* Mobile: search icon */}
+          <button
+            type="button"
+            aria-label="Search"
+            onClick={() => {
+              setMobileSearchOpen((o) => !o);
+              setShowNotifications(false);
+              setShowProfileMenu(false);
+            }}
+            className={`md:hidden ml-auto min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg ${
+              mobileSearchOpen ? "text-linkedin-blue bg-cream-highlight" : "text-linkedin-muted"
+            }`}
+          >
+            {mobileSearchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
+          </button>
+
+          {/* Desktop primary nav */}
+          <nav className="hidden md:flex items-center flex-1 justify-center gap-1">
+            {renderDesktopNavLink("/", "Home", Home)}
+            {renderDesktopNavLink("/network", "My Network", Users, pendingRequests)}
+            {renderDesktopNavLink("/jobs", "Jobs", Briefcase)}
+            {renderDesktopNavLink("/messaging", "Messaging", MessageSquare, unreadMessages)}
+            {user?.role === "admin" && renderDesktopNavLink("/admin", "Admin", Shield)}
+          </nav>
+
+          <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
+            <div className="relative" ref={notificationsRef}>
+              <button
+                type="button"
+                aria-label="Notifications"
+                onClick={() => {
+                  setShowNotifications((open) => !open);
+                  if (!showNotifications) loadNotifications();
+                  setShowProfileMenu(false);
+                  setMobileSearchOpen(false);
+                }}
+                className={navLinkClass(showNotifications)}
+              >
+                <Bell
+                  className={`w-5 h-5 ${showNotifications ? "text-linkedin-blue" : ""}`}
+                  strokeWidth={showNotifications ? 2.25 : 2}
+                />
+                <NavBadge count={unreadNotifications} />
+                <span className="hidden md:block text-[11px] mt-0.5 font-medium">Notifications</span>
+              </button>
+
+              {showNotifications && (
+                <div className="absolute top-full right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 max-h-96 overflow-y-auto z-50">
+                  <div className="px-4 py-3 border-b border-linkedin-border bg-cream-highlight">
+                    <h3 className="font-semibold text-sm text-linkedin-text">Notifications</h3>
+                  </div>
+                  {notifications.length === 0 ? (
+                    <p className="px-4 py-6 text-sm text-linkedin-muted text-center">
+                      No notifications yet
+                    </p>
+                  ) : (
+                    notifications.map((notification) => (
+                      <button
+                        key={notification.id}
+                        type="button"
+                        onClick={() => handleNotificationClick(notification)}
+                        className={`w-full flex items-start gap-3 px-4 py-3 hover:bg-cream-highlight text-left border-b border-linkedin-border/60 last:border-b-0 transition-colors min-h-[44px] ${
+                          !notification.read ? "bg-cream-highlight/60" : ""
+                        }`}
+                      >
+                        {notification.relatedUser?.avatar ? (
+                          <img
+                            src={notification.relatedUser.avatar}
+                            alt=""
+                            className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-cream-deep"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-cream-highlight shrink-0" />
+                        )}
+                        <div className="min-w-0">
+                          <p className="text-sm text-linkedin-text">{notification.message}</p>
+                          <p className="text-xs text-linkedin-muted mt-1">
+                            {formatDateTime(notification.createdAt)}
+                          </p>
+                        </div>
+                      </button>
+                    ))
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
 
-        <nav className="flex items-center flex-1 justify-end md:justify-center gap-0.5 md:gap-1">
-          {renderNavLink("/", "Home", Home)}
-          {renderNavLink("/network", "My Network", Users, pendingRequests)}
-          {renderNavLink("/jobs", "Jobs", Briefcase)}
-          {renderNavLink("/messaging", "Messaging", MessageSquare, unreadMessages)}
-          {user?.role === "admin" && renderNavLink("/admin", "Admin", Shield)}
+            {user && (
+              <div className="relative" ref={profileRef}>
+                <button
+                  type="button"
+                  aria-label="Profile menu"
+                  onClick={() => {
+                    setShowProfileMenu((open) => !open);
+                    setShowNotifications(false);
+                    setMobileSearchOpen(false);
+                  }}
+                  className={navLinkClass(
+                    location.pathname.startsWith("/profile") || showProfileMenu
+                  )}
+                >
+                  <img
+                    src={getAvatarUrl(user.name, user.avatar)}
+                    alt=""
+                    className="w-6 h-6 rounded-full object-cover ring-2 ring-linkedin-blue/30 bg-cream-highlight"
+                  />
+                  <span className="hidden md:block text-[11px] mt-0.5 font-medium">Me</span>
+                </button>
 
-          <div className="relative" ref={notificationsRef}>
-            <button
-              type="button"
-              onClick={() => {
-                setShowNotifications((open) => !open);
-                if (!showNotifications) loadNotifications();
-              }}
-              className={navLinkClass(showNotifications)}
-            >
-              <Bell
-                className={`w-5 h-5 ${showNotifications ? "text-linkedin-blue" : ""}`}
-                strokeWidth={showNotifications ? 2.25 : 2}
-              />
-              <NavBadge count={unreadNotifications} />
-              <span className="hidden md:block text-[11px] mt-0.5 font-medium">Notifications</span>
-            </button>
-
-            {showNotifications && (
-              <div className="absolute top-full right-0 mt-2 w-80 bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 max-h-96 overflow-y-auto z-50">
-                <div className="px-4 py-3 border-b border-linkedin-border bg-cream-highlight">
-                  <h3 className="font-semibold text-sm text-linkedin-text">Notifications</h3>
-                </div>
-                {notifications.length === 0 ? (
-                  <p className="px-4 py-6 text-sm text-linkedin-muted text-center">
-                    No notifications yet
-                  </p>
-                ) : (
-                  notifications.map((notification) => (
-                    <button
-                      key={notification.id}
-                      type="button"
-                      onClick={() => handleNotificationClick(notification)}
-                      className={`w-full flex items-start gap-3 px-4 py-3 hover:bg-cream-highlight text-left border-b border-linkedin-border/60 last:border-b-0 transition-colors ${
-                        !notification.read ? "bg-cream-highlight/60" : ""
-                      }`}
+                {showProfileMenu && (
+                  <div className="absolute top-full right-0 mt-2 w-[min(14rem,calc(100vw-2rem))] bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 z-50 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-linkedin-border bg-cream-highlight">
+                      <p className="text-sm font-semibold text-linkedin-text truncate">
+                        {user.username ? `@${user.username}` : user.name}
+                      </p>
+                      <p className="text-xs text-linkedin-muted truncate">{user.email}</p>
+                    </div>
+                    <Link
+                      to={`/profile/${user.id}`}
+                      onClick={() => setShowProfileMenu(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight transition-colors min-h-[44px]"
                     >
-                      {notification.relatedUser?.avatar ? (
-                        <img
-                          src={notification.relatedUser.avatar}
-                          alt=""
-                          className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-cream-deep"
-                        />
-                      ) : (
-                        <div className="w-10 h-10 rounded-full bg-cream-highlight shrink-0" />
-                      )}
-                      <div className="min-w-0">
-                        <p className="text-sm text-linkedin-text">{notification.message}</p>
-                        <p className="text-xs text-linkedin-muted mt-1">
-                          {formatDateTime(notification.createdAt)}
-                        </p>
-                      </div>
+                      <User className="w-4 h-4 text-linkedin-blue" />
+                      View profile
+                    </Link>
+                    {user.role === "admin" && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setShowProfileMenu(false)}
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight transition-colors min-h-[44px]"
+                      >
+                        <Shield className="w-4 h-4 text-linkedin-blue" />
+                        Admin panel
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight border-t border-linkedin-border/60 transition-colors min-h-[44px]"
+                    >
+                      <LogOut className="w-4 h-4 text-linkedin-blue" />
+                      Sign out
                     </button>
-                  ))
+                  </div>
                 )}
               </div>
             )}
           </div>
+        </div>
 
-          {user && (
-            <div className="relative" ref={profileRef}>
-              <button
-                type="button"
-                onClick={() => setShowProfileMenu((open) => !open)}
-                className={navLinkClass(
-                  location.pathname.startsWith("/profile") || showProfileMenu
-                )}
-              >
-                <img
-                  src={user.avatar}
-                  alt={user.name}
-                  className="w-6 h-6 rounded-full object-cover ring-2 ring-linkedin-blue/30"
-                />
-                <span className="hidden md:block text-[11px] mt-0.5 font-medium">Me</span>
-              </button>
-
-              {showProfileMenu && (
-                <div className="absolute top-full right-0 mt-2 w-56 bg-cream-card border border-linkedin-border rounded-xl shadow-xl shadow-black/30 z-50 overflow-hidden">
-                  <div className="px-4 py-3 border-b border-linkedin-border bg-cream-highlight">
-                    <p className="text-sm font-semibold text-linkedin-text truncate">
-                      {user.name}
-                    </p>
-                    <p className="text-xs text-linkedin-muted truncate">{user.email}</p>
-                  </div>
-                  <Link
-                    to={`/profile/${user.id}`}
-                    onClick={() => setShowProfileMenu(false)}
-                    className="flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight transition-colors"
-                  >
-                    <User className="w-4 h-4 text-linkedin-blue" />
-                    View profile
-                  </Link>
-                  {user.role === "admin" && (
-                    <Link
-                      to="/admin"
-                      onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight transition-colors"
-                    >
-                      <Shield className="w-4 h-4 text-linkedin-blue" />
-                      Admin panel
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-3 px-4 py-3 text-sm text-linkedin-text hover:bg-cream-highlight border-t border-linkedin-border/60 transition-colors"
-                  >
-                    <LogOut className="w-4 h-4 text-linkedin-blue" />
-                    Sign out
-                  </button>
-                </div>
-              )}
+        {/* Mobile search panel */}
+        {mobileSearchOpen && (
+          <div
+            ref={mobileSearchRef}
+            className="md:hidden border-t border-linkedin-border px-3 py-3 bg-cream-card relative"
+          >
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-linkedin-muted pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search people"
+                value={searchQuery}
+                autoFocus
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="input-field input-field--with-icon"
+              />
             </div>
-          )}
-        </nav>
-      </div>
-    </header>
+            {searchResultsPanel}
+          </div>
+        )}
+      </header>
+
+      {/* Mobile bottom nav */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-nav border-t border-linkedin-border pb-safe flex items-stretch">
+        {renderBottomNavLink("/", "Home", Home)}
+        {renderBottomNavLink("/network", "Network", Users, pendingRequests)}
+        {renderBottomNavLink("/jobs", "Jobs", Briefcase)}
+        {renderBottomNavLink("/messaging", "Messages", MessageSquare, unreadMessages)}
+      </nav>
+    </>
   );
 }

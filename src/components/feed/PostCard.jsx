@@ -14,6 +14,7 @@ import {
 import { formatRelativeTime } from "../../utils/formatDate";
 import * as postsApi from "../../api/posts.api";
 import SendPostModal from "./SendPostModal";
+import { getAvatarUrl } from "../../utils/avatar";
 
 export default function PostCard({ post, author, currentUserId, onUpdate, onRepost, isSaved, onToggleSave }) {
   const [showComments, setShowComments] = useState(false);
@@ -91,9 +92,9 @@ export default function PostCard({ post, author, currentUserId, onUpdate, onRepo
           <div className="flex gap-3">
             <Link to={`/profile/${author.id}`}>
               <img
-                src={author.avatar}
-                alt={author.name}
-                className="w-12 h-12 rounded-full object-cover hover:opacity-90 ring-2 ring-cream-deep"
+                src={getAvatarUrl(author?.name, author?.avatar)}
+                alt=""
+                className="w-12 h-12 rounded-full object-cover hover:opacity-90 ring-2 ring-cream-deep bg-cream-highlight"
               />
             </Link>
             <div className="flex-1 min-w-0">
@@ -101,8 +102,11 @@ export default function PostCard({ post, author, currentUserId, onUpdate, onRepo
                 to={`/profile/${author.id}`}
                 className="font-semibold text-sm hover:text-linkedin-blue hover:underline"
               >
-                {author.name}
+                {author.username ? `@${author.username}` : author.name}
               </Link>
+              {author.username && author.name && (
+                <p className="text-xs text-linkedin-muted line-clamp-1">{author.name}</p>
+              )}
               <p className="text-xs text-linkedin-muted line-clamp-1">
                 {author.headline}
               </p>
@@ -236,9 +240,9 @@ export default function PostCard({ post, author, currentUserId, onUpdate, onRepo
                 {post.commentsList.map((comment) => (
                   <li key={comment.id} className="flex gap-2">
                     <img
-                      src={comment.user?.avatar}
+                      src={getAvatarUrl(comment.user?.name, comment.user?.avatar)}
                       alt=""
-                      className="w-8 h-8 rounded-full object-cover shrink-0"
+                      className="w-8 h-8 rounded-full object-cover shrink-0 bg-cream-highlight"
                     />
                     <div className="bg-cream-card rounded-lg px-3 py-2 flex-1 border border-linkedin-border/40">
                       <p className="text-xs font-semibold">{comment.user?.name}</p>

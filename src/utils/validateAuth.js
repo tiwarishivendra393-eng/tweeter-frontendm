@@ -32,3 +32,17 @@ export function validateConfirmPassword(password, confirmPassword) {
   if (password !== confirmPassword) return "Passwords do not match";
   return null;
 }
+
+export function validateUsername(username) {
+  const cleaned = String(username || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^@+/, "");
+  if (!cleaned) return "Username is required";
+  if (cleaned.length < 3) return "Username must be at least 3 characters";
+  if (cleaned.length > 20) return "Username must be at most 20 characters";
+  if (!/^[a-z0-9_]+$/.test(cleaned)) {
+    return "Use only lowercase letters, numbers, and underscores";
+  }
+  return null;
+}

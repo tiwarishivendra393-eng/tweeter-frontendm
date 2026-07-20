@@ -166,15 +166,15 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="max-w-[1128px] mx-auto px-4 py-6">
+    <div className="max-w-[1128px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
-        <div className="space-y-3">
+        <div className="space-y-3 min-w-0">
           <div className="bg-cream-card rounded-xl border border-linkedin-border overflow-hidden shadow-lg shadow-black/20">
             <div className="relative">
               <div
-                className="h-48 md:h-56 bg-cover bg-center bg-cream-highlight"
+                className="h-36 sm:h-48 md:h-56 bg-cover bg-center bg-cream-highlight"
                 style={
                   user.coverPhoto
                     ? { backgroundImage: `url(${user.coverPhoto})` }
@@ -183,15 +183,20 @@ export default function ProfilePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-cream-card via-transparent to-transparent" />
             </div>
-            <div className="px-6 pb-6">
+            <div className="px-4 sm:px-6 pb-6">
               <img
                 src={user.avatar || "https://ui-avatars.com/api/?name=User&background=0A66C2&color=fff"}
                 alt={user.name}
-                className="w-36 h-36 rounded-full border-4 border-cream-card object-cover -mt-20 relative z-10 ring-2 ring-linkedin-blue/20"
+                className="w-24 h-24 sm:w-36 sm:h-36 rounded-full border-4 border-cream-card object-cover -mt-12 sm:-mt-20 relative z-10 ring-2 ring-linkedin-blue/20"
               />
-              <div className="flex items-start justify-between gap-4 mt-3">
-                <div>
-                  <h1 className="text-2xl font-semibold">{user.name}</h1>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mt-3">
+                <div className="min-w-0">
+                  <h1 className="text-xl sm:text-2xl font-semibold break-words">
+                    {user.username ? `@${user.username}` : user.name}
+                  </h1>
+                  {user.username && user.name && (
+                    <p className="text-sm text-linkedin-muted mt-0.5">{user.name}</p>
+                  )}
                   <p className="text-sm text-linkedin-text mt-1">{user.headline || "—"}</p>
                   <p className="text-sm text-linkedin-muted mt-1">{user.location || "—"}</p>
                   <p className="text-sm text-linkedin-blue font-semibold mt-1">
@@ -199,10 +204,12 @@ export default function ProfilePage() {
                   </p>
                 </div>
                 {isOwnProfile && (
-                  <EditSectionButton
-                    onClick={() => setIntroModalOpen(true)}
-                    label="Edit intro"
-                  />
+                  <div className="shrink-0">
+                    <EditSectionButton
+                      onClick={() => setIntroModalOpen(true)}
+                      label="Edit intro"
+                    />
+                  </div>
                 )}
               </div>
               {!isOwnProfile && (
@@ -210,7 +217,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={handleMessage}
                   disabled={messaging}
-                  className="mt-4 flex items-center gap-2 px-4 py-2 bg-linkedin-blue text-white rounded-lg text-sm font-semibold hover:bg-linkedin-blue-dark disabled:opacity-50 transition-colors"
+                  className="mt-4 flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[44px] bg-linkedin-blue text-white rounded-lg text-sm font-semibold hover:bg-linkedin-blue-dark disabled:opacity-50 transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
                   {messaging ? "Opening..." : "Message"}
@@ -219,7 +226,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <section className="bg-cream-card rounded-xl border border-linkedin-border p-6 shadow-lg shadow-black/20">
+          <section className="bg-cream-card rounded-xl border border-linkedin-border p-4 sm:p-6 shadow-lg shadow-black/20">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold">About</h2>
               {isOwnProfile && (
@@ -399,7 +406,7 @@ export default function ProfilePage() {
             <hr className="my-3 border-linkedin-border" />
             <h3 className="font-semibold text-sm mb-2">Public profile</h3>
             <p className="text-sm text-linkedin-blue hover:underline cursor-pointer">
-              www.linkedin.com/in/{user.name.toLowerCase().replace(/\s/g, "-")}
+              www.linkedin.com/in/{user.username || user.name.toLowerCase().replace(/\s/g, "-")}
             </p>
           </div>
         </aside>

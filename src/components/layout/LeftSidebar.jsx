@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Bookmark, Users } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { getAvatarUrl } from "../../utils/avatar";
 
 export default function LeftSidebar() {
   const { user } = useAuth();
@@ -17,13 +18,16 @@ export default function LeftSidebar() {
           <div className="absolute inset-0 bg-gradient-to-t from-cream-card/90 to-transparent" />
           <Link to={`/profile/${user.id}`} className="block px-4 pb-3">
             <img
-              src={user.avatar}
-              alt={user.name}
-              className="w-14 h-14 rounded-full border-2 border-cream-card object-cover -mt-7 relative z-10 ring-2 ring-linkedin-blue/20"
+              src={getAvatarUrl(user.name, user.avatar)}
+              alt=""
+              className="w-14 h-14 rounded-full border-2 border-cream-card object-cover -mt-7 relative z-10 ring-2 ring-linkedin-blue/20 bg-cream-highlight"
             />
             <h3 className="font-semibold text-sm mt-1 hover:text-linkedin-blue hover:underline">
-              {user.name}
+              {user.username ? `@${user.username}` : user.name}
             </h3>
+            {user.username && user.name && (
+              <p className="text-xs text-linkedin-muted mt-0.5">{user.name}</p>
+            )}
             <p className="text-xs text-linkedin-muted line-clamp-2 mt-0.5">
               {user.headline}
             </p>

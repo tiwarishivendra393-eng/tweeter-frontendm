@@ -124,8 +124,8 @@ export default function JobsPage() {
   }
 
   return (
-    <div className="max-w-[1128px] mx-auto px-4 py-6">
-      <div className="bg-cream-card rounded-xl border border-linkedin-border p-6 mb-4 shadow-lg shadow-black/20">
+    <div className="max-w-[1128px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
+      <div className="bg-cream-card rounded-xl border border-linkedin-border p-4 sm:p-6 mb-4 shadow-lg shadow-black/20">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">Jobs</h1>

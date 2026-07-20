@@ -6,6 +6,7 @@ import {
   validatePassword,
   validateName,
   validateConfirmPassword,
+  validateUsername,
 } from "../utils/validateAuth";
 
 export default function AuthPage() {
@@ -15,6 +16,7 @@ export default function AuthPage() {
   const { login, register } = useAuth();
 
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -32,8 +34,10 @@ export default function AuthPage() {
 
     if (isRegister) {
       const nameError = validateName(name);
+      const usernameError = validateUsername(username);
       const confirmError = validateConfirmPassword(password, confirmPassword);
       if (nameError) errors.name = nameError;
+      if (usernameError) errors.username = usernameError;
       if (confirmError) errors.confirmPassword = confirmError;
     }
 
@@ -51,7 +55,7 @@ export default function AuthPage() {
 
     try {
       if (isRegister) {
-        await register(name.trim(), normalizedEmail, password);
+        await register(name.trim(), normalizedEmail, password, username);
       } else {
         await login(normalizedEmail, password);
       }
@@ -160,6 +164,32 @@ export default function AuthPage() {
                 />
                 {fieldErrors.name && (
                   <p className="text-xs text-red-400 mt-1">{fieldErrors.name}</p>
+                )}
+              </div>
+            )}
+
+            {isRegister && (
+              <div>
+                <label htmlFor="username" className="block text-sm font-medium mb-1.5 text-linkedin-text">
+                  Username
+                </label>
+                <input
+                  id="username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => {
+                    setUsername(e.target.value.toLowerCase().replace(/\s/g, "_"));
+                    setFieldErrors((prev) => ({ ...prev, username: undefined }));
+                  }}
+                  placeholder="e.g. shivendra393"
+                  autoComplete="username"
+                  className={inputClass("username")}
+                />
+                <p className="text-[11px] text-linkedin-muted mt-1">
+                  3–20 characters · letters, numbers, underscore · must be unique
+                </p>
+                {fieldErrors.username && (
+                  <p className="text-xs text-red-400 mt-1">{fieldErrors.username}</p>
                 )}
               </div>
             )}

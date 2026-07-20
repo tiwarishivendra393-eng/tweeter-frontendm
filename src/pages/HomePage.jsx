@@ -87,7 +87,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="max-w-[1128px] mx-auto px-4 py-6">
+    <div className="max-w-[1128px] mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {error && (
         <p className="text-sm text-red-400 mb-4">{error}</p>
       )}
